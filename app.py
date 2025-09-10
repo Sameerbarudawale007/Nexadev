@@ -5,11 +5,11 @@ import mimetypes
 
 class SimpleHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        # Map / to index.html
+        
         if self.path == "/":
             file_path = "index.html"
         else:
-            # Remove leading /
+            
             file_path = self.path.lstrip("/")
         
         if os.path.exists(file_path) and os.path.isfile(file_path):
@@ -62,7 +62,7 @@ class SimpleHandler(BaseHTTPRequestHandler):
             self.wfile.write(b"File upload failed.")
 
 if __name__ == "__main__":
-    server_address = ('127.0.0.1', 8000)  # Serve on 127.0.0.1
+    server_address = ('127.0.0.1', 8000)  
     httpd = HTTPServer(server_address, SimpleHandler)
     print("Server is running at http://127.0.0.1:8000")
     httpd.serve_forever()
